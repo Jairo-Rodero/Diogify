@@ -1,16 +1,59 @@
-# React + Vite
+# Diogify
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Gestor de playlists de Spotify con recomendaciones por IA, edición drag & drop entre múltiples playlists y reproductor integrado.
 
-Currently, two official plugins are available:
+## Características
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Gestión de playlists** — visualiza, edita y organiza tus playlists de Spotify en un mismo lugar
+- **Drag & Drop** — mueve canciones entre playlists arrastrándolas
+- **Recomendaciones con IA** — sugerencias de canciones generadas por LLaMA 3.3 (Groq) basadas en el contenido de tu playlist
+- **Reproductor integrado** — reproduce canciones directamente desde la app vía Spotify Web Playback SDK
+- **Sin backend** — autenticación OAuth 2.0 PKCE completamente en el cliente
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 19** + **Vite**
+- **Spotify Web API** + **Spotify Web Playback SDK**
+- **Groq SDK** (LLaMA 3.3 70B) para recomendaciones
+- **@dnd-kit** para drag & drop
 
-## Expanding the ESLint configuration
+## Requisitos
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Cuenta de Spotify **Premium** (necesario para el reproductor web)
+- API Key de [Groq](https://console.groq.com)
+- App registrada en [Spotify Developer Dashboard](https://developer.spotify.com/dashboard)
+
+## Instalación
+
+```bash
+# Clonar el repositorio
+git clone git@github.com:Jairo-Rodero/Diogify.git
+cd Diogify
+
+# Instalar dependencias
+npm install
+
+# Configurar variables de entorno
+cp .env.example .env
+# Edita .env con tu API key de Groq
+```
+
+En `src/App.jsx` añade tus credenciales de Spotify:
+
+```js
+const CLIENT_ID = 'tu_spotify_client_id'
+const REDIRECT_URI = 'http://localhost:5173'
+```
+
+En tu app de Spotify Developer Dashboard añade `http://localhost:5173` como Redirect URI.
+
+```bash
+# Iniciar en desarrollo
+npm run dev
+```
+
+## Variables de entorno
+
+| Variable | Descripción |
+|---|---|
+| `VITE_GROQ_API_KEY` | API key de Groq para las recomendaciones IA |
