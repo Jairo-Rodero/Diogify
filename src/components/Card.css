@@ -1,0 +1,113 @@
+/* ── GENERIC CARD ────────────────────────────────── */
+.card {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  padding: 2rem;
+  cursor: pointer;
+  transition: background 0.1s, border-color 0.1s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  background: var(--bg-3);
+  border-color: var(--line-strong);
+  transform: none;
+  box-shadow: none;
+}
+
+/* Suppress old pseudo-element gradient */
+.card::before {
+  display: none;
+}
+
+.card-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.card:hover .card-icon {
+  transform: none;
+}
+
+.card-icon svg {
+  width: 22px;
+  height: 22px;
+  color: var(--fg-0);
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  color: var(--fg-0);
+  margin: 0 0 0.5rem 0;
+}
+
+.card-description {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--fg-2);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.card-arrow {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 26px;
+  height: 26px;
+  background: var(--fg-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.card:hover .card-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+.card-arrow svg {
+  width: 14px;
+  height: 14px;
+  color: var(--fg-1);
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 1.5rem;
+  }
+
+  .card-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .card-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+  }
+
+  .card-arrow {
+    bottom: 1.25rem;
+    right: 1.25rem;
+  }
+}

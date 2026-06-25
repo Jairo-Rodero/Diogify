@@ -1,0 +1,198 @@
+/* ── TRACK ROW ───────────────────────────────────── */
+.track-item {
+  display: flex;
+  flex-direction: column;
+  padding: 2px 4px;
+  background: transparent;
+  transition: background 0.1s;
+  position: relative;
+  z-index: 1;
+}
+
+.track-item-main-row {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.track-item:hover {
+  background: var(--bg-2);
+}
+
+.track-item.dragging {
+  opacity: 0.25;
+}
+
+.track-item-draggable {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex: 1;
+  min-width: 0;
+  cursor: grab;
+}
+
+.track-item-draggable:active {
+  cursor: grabbing;
+}
+
+/* ── ALBUM ART + PLAY BTN ────────────────────────── */
+.track-item-image-container {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.track-item-image {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.track-item-play-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+
+.track-item-image-container:hover .track-item-play-overlay,
+.track-item-image-container.player-open .track-item-play-overlay {
+  opacity: 1;
+}
+
+.track-item-play-overlay svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* ── TEXT ────────────────────────────────────────── */
+.track-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-item-name {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: var(--fg-0);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+.track-item-artist {
+  font-family: var(--font-mono);
+  font-size: 0.53rem;
+  color: var(--fg-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+/* ── DRAG HANDLE ─────────────────────────────────── */
+.track-item-drag-handle {
+  color: var(--fg-3);
+  flex-shrink: 0;
+  transition: color 0.1s;
+}
+
+.track-item:hover .track-item-drag-handle {
+  color: var(--fg-2);
+}
+
+.track-item-drag-handle svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* ── DRAG OVERLAY (DnD ghost) ────────────────────── */
+.dragging-track {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.875rem;
+  background: var(--bg-1);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--accent);
+  cursor: grabbing;
+}
+
+.dragging-track img {
+  width: 32px;
+  height: 32px;
+}
+
+.dragging-track-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.dragging-track-name {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fg-0);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dragging-track-artist {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--fg-1);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+/* ── DELETE BUTTON ───────────────────────────────── */
+.track-item-delete-btn {
+  background: transparent;
+  border: none;
+  color: var(--fg-3);
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  flex-shrink: 0;
+  transition: color 0.1s, opacity 0.1s;
+}
+
+.track-item:hover .track-item-delete-btn {
+  opacity: 1;
+}
+
+.track-item-delete-btn:hover {
+  color: var(--accent);
+  background: transparent;
+}
+
+.track-item-delete-btn svg {
+  width: 11px;
+  height: 11px;
+}
+

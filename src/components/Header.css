@@ -1,0 +1,169 @@
+/* ── HEADER ─────────────────────────────────────── */
+.user-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-h);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1.5rem;
+  background: var(--bg-0);
+  border-bottom: 1px solid var(--line);
+  z-index: 1000;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 0;
+  border: 1px solid var(--line-strong);
+  object-fit: cover;
+}
+
+.user-avatar-placeholder {
+  width: 28px;
+  height: 28px;
+  background: var(--bg-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg-2);
+  border: 1px solid var(--line-strong);
+}
+
+.user-avatar-placeholder svg {
+  width: 14px;
+  height: 14px;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.user-name {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fg-0);
+  line-height: 1.2;
+}
+
+.user-email {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--fg-2);
+  line-height: 1.2;
+}
+
+.logout-button {
+  background: transparent;
+  color: var(--fg-2);
+  border: 1px solid var(--line-strong);
+  padding: 5px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.1s, color 0.1s;
+}
+
+.logout-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: transparent;
+  transform: none;
+}
+
+.logout-button:active {
+  transform: none;
+}
+
+/* ── SIDEBAR TOGGLE (mobile) ─────────────────────── */
+.header-playlists-toggle {
+  display: none;
+  position: relative;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  padding: 5px;
+  color: var(--fg-2);
+  cursor: pointer;
+  transition: border-color 0.1s, color 0.1s;
+}
+
+.header-playlists-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.header-playlists-toggle:active {
+  transform: none;
+}
+
+.header-playlists-toggle svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.playlists-count-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: var(--accent);
+  color: var(--fg-0);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-weight: 700;
+  padding: 1px 4px;
+  min-width: 14px;
+  text-align: center;
+  letter-spacing: 0;
+  border-radius: 0;
+}
+
+/* Kill legacy keyframes */
+@keyframes slideDown    { from { opacity: 1; } to { opacity: 1; } }
+@keyframes scaleIn      { from { opacity: 1; } to { opacity: 1; } }
+@keyframes slideInRight { from { opacity: 1; } to { opacity: 1; } }
+@keyframes fadeIn       { from { opacity: 1; } to { opacity: 1; } }
+
+@media (max-width: 768px) {
+  .user-header {
+    padding: 0 1rem;
+  }
+
+  .header-playlists-toggle {
+    display: flex;
+  }
+
+  .user-info {
+    gap: 0.5rem;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .user-details {
+    display: none;
+  }
+
+  .logout-button {
+    padding: 4px 10px;
+    font-size: 0.55rem;
+  }
+}

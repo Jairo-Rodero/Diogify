@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700&family=Inter:wght@400;700;900&display=swap');
+
+/* ── DESIGN TOKENS ──────────────────────────────────
+   Mode: Tactical Telemetry (Dark)
+   Palette: #0A0A0A substrate / #EAEAEA phosphor / #E61919 hazard
+─────────────────────────────────────────────────── */
+:root {
+  /* Surface stack */
+  --bg-0: #0A0A0A;
+  --bg-1: #111111;
+  --bg-2: #161616;
+  --bg-3: #1E1E1E;
+
+  /* Foreground stack */
+  --fg-0: #EAEAEA;
+  --fg-1: #AAAAAA;
+  --fg-2: #555555;
+  --fg-3: #2A2A2A;
+
+  /* Accent — Aviation Hazard Red (the only accent) */
+  --accent: #E61919;
+  --accent-dim: rgba(230, 25, 25, 0.1);
+
+  /* Terminal Green — reserved exclusively for play-state indicators */
+  --green: #4AF626;
+
+  /* Structural lines */
+  --line:        #222222;
+  --line-strong: #333333;
+
+  /* Typography */
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', Courier, monospace;
+
+  /* Layout constants */
+  --header-h: 56px;
+  --sidebar-w: 280px;
+  --player-h: 72px;
+
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: var(--fg-0);
+  background-color: var(--bg-0);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── RESET ──────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg-0);
+}
+
+/* CRT scanline overlay — simulates electron-beam sweep */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.055) 2px,
+    rgba(0, 0, 0, 0.055) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ── BASE ELEMENTS ──────────────────────────────── */
+button {
+  font-family: var(--font-mono);
+  cursor: pointer;
+  border-radius: 0;
+}
+
+button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+input, textarea, select {
+  font-family: var(--font-mono);
+  border-radius: 0;
+}
+
+img {
+  display: block;
+}
+
+/* ── SCROLLBARS ─────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-1);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--fg-3);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fg-2);
+}
